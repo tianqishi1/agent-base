@@ -9,6 +9,8 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install ruff
       - run: ruff check src tests
+      - name: AGENTS.md attention budget
+        run: python scripts/check_agents_md.py
   test:
     runs-on: ubuntu-latest
     strategy:
