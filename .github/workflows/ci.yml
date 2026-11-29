@@ -23,3 +23,5 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: python -m pytest -q
+      - name: offline demo smoke (zero key, zero network)
+        run: python -m agentbase run --agents-dir examples/offline_demo --agent offline_demo "What time is it? Also compute 365*24"

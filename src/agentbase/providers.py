@@ -4,6 +4,8 @@ Swap providers by changing base_url + api_key_env + model name in the agent YAML
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Protocol
 
 from .config import ModelSpec
@@ -51,4 +53,9 @@ class MockProvider:
 
 
 def build_provider(spec: ModelSpec) -> ChatProvider:
+    if spec.provider == "mock":
+        script = []
+        if spec.mock_script:
+            script = json.loads(Path(spec.mock_script).read_text(encoding="utf-8-sig"))
+        return MockProvider(script)
     return OpenAICompatProvider(spec)

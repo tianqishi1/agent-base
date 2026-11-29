@@ -58,12 +58,13 @@ L2 变更还必须先填 `docs/specs/TEMPLATE.md`（一页纸规格，人写意�
 - `save_history(messages[1:])` 故意不持久化 system prompt；不要"修复"。
 - YAML env 插值只支持 `${大写名:-默认}`；小写变量名不生效。
 - README/文档命令必须跨平台；禁止硬编码本机绝对路径。
+- `provider: mock` 是离线脚本替身（examples/offline_demo），不是第二模型抽象；mock_script 相对 YAML 目录解析，脚本 arguments 必须是 JSON 字符串。
 
 ## 6. 验证命令
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest -q          # 18 项，全离线，无需 API key
+python -m pytest -q          # 25 项，全离线，无需 API key
 ruff check src tests
 python scripts/check_agents_md.py   # 边界文件注意力预算
 ```
