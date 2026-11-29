@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [0.1.1] - 2026-11-29
+
+### Added
+
+- AI-native boundary system: `AGENTS.md` (mission / hard limits / risk tiers L0-L2 / change workflow / traps / verification) + `docs/decisions/` ADR sediment with per-iteration retrieval and write-back.
+- `scripts/check_agents_md.py` attention-budget check (root <=150 lines) wired into CI.
+- Ask-first layer in `AGENTS.md`: new deps / DB schema / CI & release config / eval baselines require human approval first.
+- `docs/specs/` one-page requirement spec template (mandatory for L2 changes).
+- `docs/badcases/` human-correction backflow entry point and template.
+- `ROADMAP.md` and this changelog.
+
+## [0.1.0] - 2026-11-27
+
+First tagged release.
+
+### Added
+
+- Config-driven 5-layer kernel: loop / tools / providers / memory / server; a new agent = one YAML + an optional tool file.
+- OpenAI-compatible providers (DeepSeek / Qwen DashScope / OpenAI / Kimi / Ollama / vLLM) with timeout/retry knobs (`timeout_s`, `max_retries`).
+- `@tool` decorator with auto JSON Schema; built-in time / calculator / sandboxed files / HTTP GET tools.
+- CLI (`agentbase run/serve/agents`), HTTP API (FastAPI), Dockerfile; session resume and per-step traces.
+- 18 offline tests (MockProvider, no API key), ruff lint, CI (lint + dual-version tests).
+- Bilingual README (English / 简体中文), MIT license.
