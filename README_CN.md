@@ -7,6 +7,10 @@
 
 > **生态**：底座 agent-base · 评测 [eval-pipeline](https://github.com/tianqishi1/eval-pipeline) · 技能生态 [marketing-skills-cn](https://github.com/tianqishi1/marketing-skills-cn) · 应用示例 [afterpilot](https://github.com/tianqishi1/afterpilot) / [heng-erp](https://github.com/tianqishi1/heng-erp) / [pregnancy-butler](https://github.com/tianqishi1/pregnancy-butler)
 
+![agent-base 零 key 演示](assets/demo.gif)
+
+*零 key 离线演示（真实 trace）：脚本化 mock provider → 真实工具 loop → 工具验证的答案。*
+
 一个**轻量、配置驱动、可部署**的 agent 底座。以后想做任意 agent，只需要：
 
 > **新 agent = 一个 YAML（人设 + 模型 + 工具清单） + 可选的一个 Python 工具文件**
@@ -44,6 +48,15 @@ agentbase run --agent translator "你好，世界"
 agentbase run --session <上次的session_id> "继续刚才的话题"
 agentbase serve --port 8000          # 启动 HTTP API
 ```
+
+### 零 key 演示（无需 API key、无需网络）
+
+```bash
+agentbase run --agents-dir examples/offline_demo --agent offline_demo "What time is it? Also compute 365*24"
+```
+
+`model.provider: mock` + 脚本化 `mock_script.json` 离线跑真实工具 loop
+（见 `examples/offline_demo/`；未知 provider 加载即报错）。
 
 HTTP 调用：
 

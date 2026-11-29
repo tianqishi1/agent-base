@@ -24,12 +24,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="agentbase", description="Config-driven agent foundation")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("agents", help="list available agents")
+    p_agents = sub.add_parser("agents", help="list available agents")
+    p_agents.add_argument("--agents-dir", default=None,
+                          help="directory of agent YAMLs (default: $AGENTBASE_AGENTS_DIR or ./agents)")
 
     p_run = sub.add_parser("run", help="run one turn of an agent")
     p_run.add_argument("message", help="user message")
     p_run.add_argument("--agent", default="assistant")
     p_run.add_argument("--session", default=None, help="session id to continue")
+    p_run.add_argument("--agents-dir", default=None,
+                       help="directory of agent YAMLs (default: $AGENTBASE_AGENTS_DIR or ./agents)")
 
     p_serve = sub.add_parser("serve", help="start the HTTP API")
     p_serve.add_argument("--host", default="0.0.0.0")
@@ -39,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "agents":
         from .config import load_agents
-        specs = load_agents()
+        specs = load_agents(args.agents_dir)
         if not specs:
             print("(no agents found; set AGENTBASE_AGENTS_DIR or create ./agents/*.yaml)")
         for s in specs.values():
@@ -49,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "run":
         from .config import load_agents
         from .loop import AgentLoop
-        specs = load_agents()
+        specs = load_agents(args.agents_dir)
         if args.agent not in specs:
             print(f"unknown agent '{args.agent}'. available: {', '.join(specs) or '(none)'}",
                   file=sys.stderr)

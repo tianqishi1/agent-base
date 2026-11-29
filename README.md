@@ -12,6 +12,10 @@ A **minimal, config-driven, deployable** foundation for building LLM agents.
 
 **Ecosystem**: foundation agent-base · evaluation [eval-pipeline](https://github.com/tianqishi1/eval-pipeline) · skills [marketing-skills-cn](https://github.com/tianqishi1/marketing-skills-cn) · example apps [afterpilot](https://github.com/tianqishi1/afterpilot) / [heng-erp](https://github.com/tianqishi1/heng-erp) / [pregnancy-butler](https://github.com/tianqishi1/pregnancy-butler)
 
+![agent-base zero-key demo](assets/demo.gif)
+
+*Zero-key offline demo (real trace): scripted mock provider -> real tool loop -> tool-verified answer.*
+
 ## Architecture (5 replaceable layers)
 
 ```
@@ -39,6 +43,15 @@ agentbase run --agent translator "Hello, world"
 agentbase run --session <session_id> "continue the previous topic"
 agentbase serve --port 8000           # HTTP API
 ```
+
+### Zero-key demo (no API key, no network)
+
+```bash
+agentbase run --agents-dir examples/offline_demo --agent offline_demo "What time is it? Also compute 365*24"
+```
+
+`model.provider: mock` + a scripted `mock_script.json` runs the real tool loop offline
+(see `examples/offline_demo/`; unknown providers fail at load time).
 
 HTTP:
 

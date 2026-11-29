@@ -1,0 +1,11 @@
+name: offline_demo
+description: Zero-key offline demo (scripted mock provider, real tool loop).
+model:
+  provider: mock
+  mock_script: mock_script.json
+  name: mock-scripted
+system_prompt: |
+  You are a demo assistant. Verify facts with tools instead of guessing.
+tools: ["current_time", "calculator"]
+temperature: 0.0
+max_steps: 6

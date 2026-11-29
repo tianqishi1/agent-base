@@ -46,6 +46,8 @@ class ModelSpec:
     api_key_env: str = "DEEPSEEK_API_KEY"
     timeout_s: float = 60.0
     max_retries: int = 2
+    provider: str = "openai"  # "openai" = any OpenAI-compatible endpoint; "mock" = offline scripted
+    mock_script: str = ""  # mock only: JSON list of assistant messages, relative to the agent YAML
 
     @property
     def api_key(self) -> str:
@@ -68,12 +70,20 @@ class AgentSpec:
     def from_dict(cls, raw: dict, source_path: Path | None = None) -> "AgentSpec":
         raw = _interpolate(raw)
         model_raw = raw.get("model") or {}
+        provider = model_raw.get("provider", "openai")
+        if provider not in ("openai", "mock"):
+            raise ValueError(f"unknown model.provider {provider!r} (expected openai|mock)")
+        mock_script = model_raw.get("mock_script", "")
+        if mock_script and source_path is not None and not Path(mock_script).is_absolute():
+            mock_script = str(source_path.parent / mock_script)
         model = ModelSpec(
             name=model_raw.get("name", "deepseek-chat"),
             base_url=model_raw.get("base_url", "https://api.deepseek.com/v1"),
             api_key_env=model_raw.get("api_key_env", "DEEPSEEK_API_KEY"),
             timeout_s=float(model_raw.get("timeout_s", 60.0)),
             max_retries=int(model_raw.get("max_retries", 2)),
+            provider=provider,
+            mock_script=mock_script,
         )
         return cls(
             name=raw["name"],

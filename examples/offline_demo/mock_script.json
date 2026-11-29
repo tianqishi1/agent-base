@@ -1,0 +1,14 @@
+[
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {"id": "call_1", "type": "function", "function": {"name": "current_time", "arguments": "{}"}},
+      {"id": "call_2", "type": "function", "function": {"name": "calculator", "arguments": "{\"expression\": \"365*24\"}"}}
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": "365*24 = 8760 hours, and the current time was read from the clock tool - both answers come from tools, not guesses."
+  }
+]

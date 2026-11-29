@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-11-29
+
+### Added
+
+- Mock provider CLI entry: `model.provider: mock` + `mock_script` (JSON list of assistant messages, resolved relative to the agent YAML); `build_provider` branches without importing the OpenAI SDK.
+- CLI `--agents-dir` for `agents` / `run` (default unchanged: `$AGENTBASE_AGENTS_DIR` or `./agents`).
+- `examples/offline_demo/`: zero-key, zero-network demo agent with a scripted two-step tool loop; zero-key quickstart in both READMEs + demo GIF (`assets/demo.gif`).
+- CI offline demo smoke step; 7 new offline tests (25 total).
+- `docs/specs/001-mock-provider-cli.md`: first spec-driven feature intake (owner-approved).
+
+### Changed
+
+- Roadmap renumbered: SSE streaming + MCP client move to v0.3.0; multi-agent / memory / auth to v0.4.0.
+
 ## [0.1.1] - 2026-11-29
 
 ### Added
