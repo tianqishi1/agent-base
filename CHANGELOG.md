@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-11-30
+
+### Fixed
+
+- 版本元数据与发布线对齐:released v0.2.0 的代码里 `pyproject.toml` / `__version__` 仍停在 0.1.0,
+  `pip install` 产物与 GitHub tag 不一致(nightly 巡检发现)。本补丁把两处升到 0.2.1。
+
+### Added
+
+- `tests/test_version.py`:回归断言 `pyproject.toml` 版本 == `agentbase.__version__`,漂移即红。
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
