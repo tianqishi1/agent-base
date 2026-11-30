@@ -139,7 +139,7 @@ ruff check src tests      # lint
 
 ## Roadmap (keep the kernel small)
 
-- [ ] SSE streaming (`/chat/stream`)
+- [x] SSE streaming (`/chat/stream`)
 - [ ] MCP client (mount external MCP server tools into the registry)
 - [ ] Multi-agent collaboration (sub-agents as tools)
 - [ ] Long-term memory / vector retrieval

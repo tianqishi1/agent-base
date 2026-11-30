@@ -143,7 +143,7 @@ ruff check src tests       # lint
 
 ## 路线图（按需再加，保持内核小）
 
-- [ ] SSE 流式输出（`/chat/stream`）
+- [x] SSE 流式输出（`/chat/stream`）
 - [ ] MCP 客户端（把外部 MCP server 的工具挂进 ToolRegistry）
 - [ ] 多 agent 协作（sub-agent 作为工具调用）
 - [ ] 长期记忆 / 向量检索（可接百炼知识库或本地 sqlite-vec）

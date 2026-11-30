@@ -57,7 +57,7 @@ class AgentLoop:
             selected._tools[t.name] = t
         return selected
 
-    def run(self, message: str, session_id: str | None = None) -> RunResult:
+    def run(self, message: str, session_id: str | None = None, on_event=None) -> RunResult:
         session_id = session_id or self.store.new_session_id()
         history = self.store.load_history(session_id)
         messages: list[dict] = [{"role": "system", "content": self.spec.system_prompt}]
@@ -73,6 +73,8 @@ class AgentLoop:
             msg = _clean_assistant(self.provider.chat(messages, schemas, self.spec.temperature))
             messages.append(msg)
             self.store.trace(session_id, {"step": step, "assistant": msg})
+            if on_event:
+                on_event({"step": step, "assistant": msg})
             if not msg.get("tool_calls"):
                 reply = msg["content"]
                 break
@@ -85,6 +87,8 @@ class AgentLoop:
                 messages.append(tool_msg)
                 self.store.trace(session_id, {"step": step, "tool": name, "args": args,
                                               "result": result[:2000]})
+                if on_event:
+                    on_event({"step": step, "tool": name, "args": args, "result": result[:2000]})
         else:
             reply = "(max_steps reached before a final answer)"
 
